@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: aarav-assistant
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: ENTRY_PASSWORD
+        sync: false
+      - key: OWNER_PASSWORD
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: AI_API_URL
+        value: https://api.x.ai/v1/chat/completions
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_MODEL
+        value: grok-4-1-fast
